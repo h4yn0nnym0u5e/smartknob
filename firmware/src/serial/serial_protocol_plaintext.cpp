@@ -39,6 +39,10 @@ void SerialProtocolPlaintext::loop() {
             break;
         } else if (b == '?') {
             stream_.println("Hello World!");
+#if defined(PIN_OPTO_PUSH)
+        } else if (b == 'A') {
+            stream_.printf("ADC: %d\n", analogRead(PIN_OPTO_PUSH));
+#endif // defined(PIN_OPTO_PUSH)
         } else if (b == ' ') {
             if (demo_config_change_callback_) {
                 demo_config_change_callback_();

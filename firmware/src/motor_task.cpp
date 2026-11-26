@@ -297,6 +297,11 @@ void MotorTask::run() {
 #if SENSOR_MAQ430 && defined(PIN_MAQ_MGH) && defined(PIN_MAQ_MGL)
             pressed = (digitalRead(PIN_MAQ_MGH) << 1) | (digitalRead(PIN_MAQ_MGL));
 #endif // SENSOR_MAQ430
+#if defined(PIN_OPTO_PUSH)
+            pressed = analogRead(PIN_OPTO_PUSH)>>4; // it's a uint8_t
+            if (255 == pressed)
+                pressed = 254; // to distinguish from "invalid" value
+#endif // defined(PIN_OPTO_PUSH)
 
             float slew = 0.25f;
             float newValue =
